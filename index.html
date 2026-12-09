@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MacroFácil: proteína, macros, libreta diaria, imágenes y música relax.">
+  <meta name="theme-color" content="#0F1F17">
+  <title>MacroFácil — Proteína, Macros y Libreta</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+
+  <div id="intro-splash" class="intro-splash" aria-hidden="true">
+    <div class="intro-stage">
+      <div class="intro-canvas">
+        <img src="./assets/logo-icono.png" alt="Logo MacroFácil" class="intro-shard shard-1">
+        <img src="./assets/logo-icono.png" alt="" class="intro-shard shard-2">
+        <img src="./assets/logo-icono.png" alt="" class="intro-shard shard-3">
+        <img src="./assets/logo-icono.png" alt="" class="intro-shard shard-4">
+        <img src="./assets/logo-icono.png" alt="" class="intro-shard shard-5">
+        <img src="./assets/logo-icono.png" alt="" class="intro-shard shard-6">
+      </div>
+      <div class="intro-bar"><span></span></div>
+    </div>
+  </div>
+
+  <header id="top-header" class="app-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="MacroFácil Inicio">
+        <img src="./assets/logo-icono.png" alt="" class="brand-icon">
+        <strong>MACROFÁCIL</strong>
+      </a>
+      <nav aria-label="Secciones principales">
+        <ul class="nav-list">
+          <li><a href="#resumen">Resumen</a></li>
+          <li><a href="#macros">Macros</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#libreta">Libreta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <aside id="icon-dock" class="icon-dock is-hidden" aria-label="Accesos rápidos y música relax">
+    <a href="#macros" class="dock-btn" data-tooltip="Macros" aria-label="Ir a Macros">
+      <span class="dock-icon" aria-hidden="true">🥗</span>
+    </a>
+    <a href="#ejercicio" class="dock-btn" data-tooltip="Ejercicio" aria-label="Ir a Ejercicio">
+      <span class="dock-icon" aria-hidden="true">🏋️</span>
+    </a>
+    <a href="#libreta" class="dock-btn" data-tooltip="Libreta" aria-label="Ir a Libreta diaria">
+      <span class="dock-icon" aria-hidden="true">📓</span>
+    </a>
+    <button type="button" id="btn-musica-relax" class="dock-btn" data-tooltip="Música relax" aria-pressed="false" aria-label="Activar o pausar música relax">
+      <span class="dock-icon" id="icono-musica" aria-hidden="true">🎵</span>
+    </button>
+    <label class="dock-volume" title="Volumen música relax">
+      <span class="sr-only">Volumen</span>
+      <input type="range" id="volumen-relax" min="0" max="1" step="0.05" value="0.25">
+    </label>
+  </aside>
+
+  <main class="container">
+    <section id="inicio" class="hero">
+      <div class="hero-top">
+        <p class="badge" id="fecha-actual">Hoy</p>
+        <div class="perfil-inline">
+          <label for="nombre-usuario" class="sr-only">Tu nombre</label>
+          <input type="text" id="nombre-usuario" placeholder="Pon tu nombre" maxlength="40">
+        </div>
+      </div>
+
+      <h1>Proteína primero. Sin complicaciones.</h1>
+      <p class="hero-lead">
+        Registra tus macros, guarda tu movimiento, acompaña tus bloques con fotos y lleva tu libreta diaria automática.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#macros" class="btn btn-primary">Registrar comida</a>
+        <button type="button" class="btn btn-secondary" id="btn-guardar-libreta">Guardar en libreta</button>
+        <button type="button" class="btn btn-ghost" id="btn-reiniciar-dia">Nuevo día</button>
+      </div>
+    </section>
+
+    <section id="resumen" class="dashboard" aria-labelledby="titulo-resumen">
+      <div class="section-header">
+        <h2 id="titulo-resumen">Tu progreso de hoy</h2>
+        <p class="kcal-badge">Total: <output id="total-kcal">0</output> kcal</p>
+      </div>
+
+      <div class="macro-grid">
+        <article class="macro-card macro-card--featured" data-macro="proteina">
+          <header class="macro-card__header">
+            <h3>Proteína (Prioridad)</h3>
+            <span class="macro-status" id="estado-proteina">0%</span>
+          </header>
+          <progress id="progreso-proteina" value="0" max="160">0%</progress>
+          <dl class="macro-stats">
+            <div><dt>Llevas</dt><dd><output id="actual-proteina">0</output>g</dd></div>
+            <div><dt>Te falta</dt><dd><output id="falta-proteina">0</output>g</dd></div>
+            <div><dt>Meta</dt><dd><output id="meta-proteina-ver">0</output>g</dd></div>
+          </dl>
+          <div class="media-slot">
+            <div class="media-slot__preview" id="preview-macro-proteina"><span class="media-slot__placeholder">Sin imagen de proteína</span></div>
+            <div class="media-slot__controls">
+              <label class="mini-btn" for="img-macro-proteina">📷 Foto</label>
+              <input type="file" id="img-macro-proteina" accept="image/*" hidden>
+              <button type="button" class="mini-btn mini-btn--danger" data-clear-media="macro-proteina">Quitar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="macro-card" data-macro="carbs">
+          <header class="macro-card__header">
+            <h3>Carbohidratos</h3>
+            <span class="macro-status" id="estado-carbs">0%</span>
+          </header>
+          <progress id="progreso-carbs" value="0" max="220">0%</progress>
+          <dl class="macro-stats">
+            <div><dt>Llevas</dt><dd><output id="actual-carbs">0</output>g</dd></div>
+            <div><dt>Te falta</dt><dd><output id="falta-carbs">0</output>g</dd></div>
+            <div><dt>Meta</dt><dd><output id="meta-carbs-ver">0</output>g</dd></div>
+          </dl>
+          <div class="media-slot">
+            <div class="media-slot__preview" id="preview-macro-carbs"><span class="media-slot__placeholder">Sin imagen de carbs</span></div>
+            <div class="media-slot__controls">
+              <label class="mini-btn" for="img-macro-carbs">📷 Foto</label>
+              <input type="file" id="img-macro-carbs" accept="image/*" hidden>
+              <button type="button" class="mini-btn mini-btn--danger" data-clear-media="macro-carbs">Quitar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="macro-card" data-macro="grasas">
+          <header class="macro-card__header">
+            <h3>Grasas</h3>
+            <span class="macro-status" id="estado-grasas">0%</span>
+          </header>
+          <progress id="progreso-grasas" value="0" max="65">0%</progress>
+          <dl class="macro-stats">
+            <div><dt>Llevas</dt><dd><output id="actual-grasas">0</output>g</dd></div>
+            <div><dt>Te falta</dt><dd><output id="falta-grasas">0</output>g</dd></div>
+            <div><dt>Meta</dt><dd><output id="meta-grasas-ver">0</output>g</dd></div>
+          </dl>
+          <div class="media-slot">
+            <div class="media-slot__preview" id="preview-macro-grasas"><span class="media-slot__placeholder">Sin imagen de grasas</span></div>
+            <div class="media-slot__controls">
+              <label class="mini-btn" for="img-macro-grasas">📷 Foto</label>
+              <input type="file" id="img-macro-grasas" accept="image/*" hidden>
+              <button type="button" class="mini-btn mini-btn--danger" data-clear-media="macro-grasas">Quitar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="macros" class="panel" aria-labelledby="titulo-macros">
+      <h2 id="titulo-macros">Control de Macros</h2>
+      <details class="config-box" open>
+        <summary>Configurar metas diarias</summary>
+        <form id="form-metas" class="form-grid">
+          <div class="field"><label for="meta-proteina">Meta proteína (g)</label><input type="number" id="meta-proteina" name="proteina" min="0" step="1" inputmode="numeric" required></div>
+          <div class="field"><label for="meta-carbs">Meta carbohidratos (g)</label><input type="number" id="meta-carbs" name="carbs" min="0" step="1" inputmode="numeric" required></div>
+          <div class="field"><label for="meta-grasas">Meta grasas (g)</label><input type="number" id="meta-grasas" name="grasas" min="0" step="1" inputmode="numeric" required></div>
+          <button type="submit" class="btn btn-secondary">Guardar metas</button>
+        </form>
+      </details>
+
+      <div class="quick-add" role="group" aria-label="Atajos rápidos de alimentos">
+        <span class="quick-add__label">Suma rápida:</span>
+        <button type="button" class="chip" data-quick-p="31" data-quick-c="0" data-quick-g="3.6">+100g Pechuga</button>
+        <button type="button" class="chip" data-quick-p="6" data-quick-c="0.6" data-quick-g="5">+1 Huevo</button>
+        <button type="button" class="chip" data-quick-p="24" data-quick-c="3" data-quick-g="1.5">+1 Scoop Whey</button>
+        <button type="button" class="chip" data-quick-p="2.7" data-quick-c="28" data-quick-g="0.3">+100g Arroz cocido</button>
+      </div>
+
+      <form id="form-comida" class="card-form">
+        <fieldset>
+          <legend>Agregar comida</legend>
+          <div class="form-grid">
+            <div class="field"><label for="comida-nombre">Nombre (opcional)</label><input type="text" id="comida-nombre" name="nombre" placeholder="Ej. Almuerzo: pollo con arroz"></div>
+            <div class="field"><label for="comida-proteina">Proteína (g)</label><input type="number" id="comida-proteina" name="proteina" min="0" step="0.1" inputmode="decimal" placeholder="0" required></div>
+            <div class="field"><label for="comida-carbs">Carbohidratos (g)</label><input type="number" id="comida-carbs" name="carbs" min="0" step="0.1" inputmode="decimal" placeholder="0"></div>
+            <div class="field"><label for="comida-grasas">Grasas (g)</label><input type="number" id="comida-grasas" name="grasas" min="0" step="0.1" inputmode="decimal" placeholder="0"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Sumar comida</button>
+        </fieldset>
+      </form>
+
+      <div class="meal-log">
+        <h3>Comidas registradas hoy</h3>
+        <ul id="lista-comidas" class="meal-list">
+          <li class="meal-list__empty">Aún no has registrado comidas hoy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ejercicio" class="panel" aria-labelledby="titulo-ejercicio">
+      <h2 id="titulo-ejercicio">Actividad física y movimiento</h2>
+      <form id="form-ejercicio" class="card-form">
+        <fieldset class="radio-group">
+          <legend>¿Hiciste ejercicio hoy?</legend>
+          <label class="radio-pill"><input type="radio" name="hizo-ejercicio" value="si" id="ejercicio-si"><span>Sí, entrené</span></label>
+          <label class="radio-pill"><input type="radio" name="hizo-ejercicio" value="no" id="ejercicio-no"><span>Día de descanso</span></label>
+        </fieldset>
+
+        <fieldset id="bloque-entrenamiento" disabled>
+          <legend>Entrenamiento de fuerza</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="grupo-muscular">Grupo muscular</label>
+              <select id="grupo-muscular" name="grupo-muscular">
+                <option value="">Selecciona una opción</option>
+                <option value="pecho">Pecho</option>
+                <option value="hombro">Hombro</option>
+                <option value="espalda">Espalda</option>
+                <option value="pierna">Pierna</option>
+                <option value="brazos">Brazos</option>
+                <option value="abdomen">Abdomen</option>
+                <option value="full-body">Full body</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tiempo-entrenamiento">Duración</label>
+              <select id="tiempo-entrenamiento" name="tiempo-entrenamiento">
+                <option value="0">0 min</option><option value="30">30 min</option><option value="45">45 min</option>
+                <option value="60">60 min (1 h)</option><option value="75">75 min</option><option value="90">90 min (1 h 30)</option><option value="120">120 min (2 h)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="sub-brazos" class="sub-options" hidden>
+            <p id="label-sub-brazos">Detalle de brazos:</p>
+            <div class="radio-group" role="radiogroup" aria-labelledby="label-sub-brazos">
+              <label class="radio-pill"><input type="radio" name="detalle-brazos" value="biceps"><span>Bíceps</span></label>
+              <label class="radio-pill"><input type="radio" name="detalle-brazos" value="triceps"><span>Tríceps</span></label>
+              <label class="radio-pill"><input type="radio" name="detalle-brazos" value="ambos"><span>Ambos</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Cardio / Actividad recreativa</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="actividad-recreativa">Actividad</label>
+              <select id="actividad-recreativa" name="actividad-recreativa">
+                <option value="ninguna">Ninguna</option><option value="correr">Correr</option><option value="futbol">Fútbol</option>
+                <option value="voley">Vóley</option><option value="caminar">Caminar (pasos)</option><option value="bicicleta">Bicicleta</option>
+                <option value="saltar-cuerda">Saltar cuerda</option><option value="baile">Baile</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tiempo-recreativa">Duración</label>
+              <select id="tiempo-recreativa" name="tiempo-recreativa">
+                <option value="0">0 min</option><option value="15">15 min</option><option value="30">30 min</option>
+                <option value="45">45 min</option><option value="60">60 min (1 h)</option><option value="90">90 min (1 h 30)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="media-slot">
+          <div class="media-slot__preview" id="preview-actividad-foto"><span class="media-slot__placeholder">Sin foto de entrenamiento</span></div>
+          <div class="media-slot__controls">
+            <label class="mini-btn" for="img-actividad-foto">📷 Foto actividad</label>
+            <input type="file" id="img-actividad-foto" accept="image/*" hidden>
+            <button type="button" class="mini-btn mini-btn--danger" data-clear-media="actividad-foto">Quitar</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar actividad</button>
+      </form>
+
+      <aside class="activity-summary" aria-label="Resumen de movimiento">
+        <h3>Resumen de movimiento</h3>
+        <dl class="summary-list">
+          <div><dt>Estado:</dt><dd><output id="estado-ejercicio">Sin registrar</output></dd></div>
+          <div><dt>Fuerza:</dt><dd><output id="resumen-entrenamiento">-</output> (<output id="tiempo-entrenamiento-ver">0</output> min)</dd></div>
+          <div><dt>Recreativo / Cardio:</dt><dd><output id="resumen-recreativa">-</output> (<output id="tiempo-recreativa-ver">0</output> min)</dd></div>
+          <div class="summary-total"><dt>Tiempo total activo:</dt><dd><output id="tiempo-total-ver">0</output> min</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section id="libreta" class="panel" aria-labelledby="titulo-libreta">
+      <div class="section-header">
+        <h2 id="titulo-libreta">📓 Libreta diaria automática</h2>
+        <button type="button" class="btn btn-secondary" id="btn-sincronizar-libreta">Actualizar día de hoy</button>
+      </div>
+      <p class="panel-note">
+        Cada día se registra automáticamente con tu fecha, nombre, metas, si cumpliste o te pasaste y tus macros del día. Puedes añadir un comentario y <strong>una sola imagen por día</strong>.
+      </p>
+      <div id="libreta-lista" class="notebook-list"></div>
+    </section>
+  </main>
+
+  <audio id="audio-relax" src="./assets/audio/relax-base.mp3" loop preload="metadata"></audio>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>MacroFácil — Proteína simple, macros claros y movimiento diario.</p>
+    </div>
+  </footer>
+</body>
+</html>
